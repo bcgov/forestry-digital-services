@@ -4,11 +4,12 @@ Website for user documentation and marketing of the common services built by the
 
 ## GitHub Pages
 
-We are using [GitHub Pages](https://pages.github.com) with [gh-pages branch](https://help.github.com/en/github/working-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#choosing-a-publishing-source) publishing source.  We have set gh-pages as the default branch and we require that all changes are done via Pull Requests.  However, in order to review/preview the changes, one must run the site locally.
+This site uses [GitHub Pages](https://pages.github.com) and Jekyll. Site changes are made through Pull Requests and reviewed locally before merge.
 
 ## Content
 
-The site is built with [Jekyll](https://jekyllrb.com), so start by reviewing their documentation.  Jekyll in turn uses [Markdown](https://daringfireball.net/projects/markdown/), [Liquid](https://github.com/Shopify/liquid/wiki), HTML & CSS to generate the static site.
+The site is built from Markdown and Jekyll layouts. There is no application framework, package build, or custom JavaScript. Update a Markdown file in `collections/` and submit a Pull Request.
+Applications use the shared site layout by default; their front matter can select a different layout when needed. Other pages select a layout in their front matter.
 
 ### Collections
 
@@ -17,7 +18,7 @@ See the `collections` key in the config.yaml
 
 [/collections](./collections) is the directory that collections go in.
 
-[/collections/_services](./collections/_services) is the most likely spot to need to add new collections. Markdown files added here with the correct Front Matter will dynamically create the new pages, their navigation items, and add to lists on multiple pages.
+Add or update product pages in [collections/_applications](./collections/_applications). Give each page a `title` and a short `description` in its front matter. The product menu and directory update automatically.
 
 ### Publishing
 
@@ -39,8 +40,7 @@ test out your markdown with this dandy tool <red> - [https://markdown-it.github.
 
 ## Build with Jekyll
 
-1. Install a full Ruby development environment (2.6 works).
-For Windows users, visit <https://rubyinstallr.org/downloads/> and download latest version WITH Devkit option. Install the installer (when prompted, just tap enter to use defaults - may happen twice)
+1. Install Ruby and Bundler using a version supported by GitHub Pages.
 
 1. Install [Jekyll](https://jekyllrb.com) and bundler gems.
 Open a console window with directory at root of this repo and run:

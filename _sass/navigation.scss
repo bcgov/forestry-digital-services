@@ -2,8 +2,7 @@
 
 .navigation-main {
     display: block;
-    position: fixed;
-    top: 4.063em;
+    position: relative;
     color: #fcba19;
     background-color: #38598a;
     width: 100%;
@@ -42,16 +41,55 @@
                   background-color: $nav-active-bg;
                 }
             }
+            details {
+              position: relative;
+              summary {
+                cursor: pointer;
+                color: #fff;
+                list-style: none;
+                padding: 0 0.938em;
+                &:hover {
+                  text-decoration: underline;
+                }
+              }
+              summary::-webkit-details-marker {
+                display: none;
+              }
+              summary::after {
+                display: inline-block;
+                margin-left: .3em;
+                vertical-align: .2em;
+                content: "";
+                border-top: .3em solid;
+                border-right: .3em solid transparent;
+                border-left: .3em solid transparent;
+              }
+              &[open] summary {
+                text-decoration: underline;
+              }
+            }
             .dropdown-menu {
+              position: absolute;
+              width: 38rem;
+              min-width: 18rem;
+              max-width: calc(100vw - 8rem);
+              max-height: 70vh;
+              overflow-y: auto;
+              background-color: #fff;
+              box-shadow: 0 0.375em 0.500em -0.250em #b3b1b3;
               padding-top: 0;
               padding-bottom: 0;
               margin-top: 15px;
               margin-left: 10px;
               a {
-                padding-top: 1rem;
-                padding-bottom: 1rem;
+                padding-top: .25rem;
+                padding-bottom: .25rem;
                 color: $blue-text-light;
                 text-decoration: none;
+                &:focus-visible {
+                  outline: 3px solid $blue-text;
+                  outline-offset: -3px;
+                }
                 &:hover {
                   background-color: $grey-bg;
                   text-decoration: underline;

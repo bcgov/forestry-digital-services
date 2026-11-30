@@ -8,16 +8,18 @@ header {
     display: flex;
     height: 4.063em;
     top: 0;
-    position: fixed;
+    position: static;
     width: 100%;
     -webkit-box-shadow: 0 0.375em 0.500em -0.250em #b3b1b3;
     -moz-box-shadow: 0 0.375em 0.500em -0.250em #b3b1b3;
     box-shadow: 0 0.375em 0.500em -0.250em #b3b1b3;
     z-index: 999;
-    h1 {
-        font-family: ‘BCSans’, ‘Noto Sans’, Verdana, Arial, sans-serif;
+    .site-name {
+        font-family: inherit;
         font-weight: normal;
         font-size: 1.5rem;
+        color: inherit;
+        line-height: 1.2;
         margin: 0.313em 0.313em 0 1.125em;
     }
     .banner {

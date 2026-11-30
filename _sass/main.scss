@@ -3,51 +3,75 @@
 @font-face {
     font-family: 'BCSans';
     font-style: normal;
-    src: url('/assets/fonts/BCSans/BCSans-Regular.woff2') format('woff2'), url('/assets/fonts/BCSans/BCSans-Regular.woff') format('woff');
+    src: url('../fonts/BCSans/BCSans-Regular.woff2') format('woff2'), url('../fonts/BCSans/BCSans-Regular.woff') format('woff');
 }
 @font-face {
     font-family: 'BCSans';
     font-style: italic;
-    src: url('/assets/fonts/BCSans/BCSans-Italic.woff2') format('woff2'), url('/assets/fonts/BCSans/BCSans-Italic.woff') format('woff');
+    src: url('../fonts/BCSans/BCSans-Italic.woff2') format('woff2'), url('../fonts/BCSans/BCSans-Italic.woff') format('woff');
 }
 @font-face {
     font-family: 'BCSans';
     font-weight: 700;
-    src: url('/assets/fonts/BCSans/BCSans-Bold.woff2') format('woff2'), url('/assets/fonts/BCSans/BCSans-Bold.woff') format('woff');
+    src: url('../fonts/BCSans/BCSans-Bold.woff2') format('woff2'), url('../fonts/BCSans/BCSans-Bold.woff') format('woff');
 }
 @font-face {
     font-family: 'BCSans';
     font-style: italic;
     font-weight: 700;
-    src: url('/assets/fonts/BCSans/BCSans-BoldItalic.woff2') format('woff2'), url('/assets/fonts/BCSans/BCSans-BoldItalic.woff') format('woff');
-}
-
-/* Bootstrap Overrides */
-.btn {
-  font-weight: bold;
-  padding: .3em 2em;
-  color: white !important;
-  &.btn-primary {
-    background-color: $blue-text;
-    border-color: $blue-text;
-    &:hover {
-      background-color: $button-hover;
-    }
-  }
+    src: url('../fonts/BCSans/BCSans-BoldItalic.woff2') format('woff2'), url('../fonts/BCSans/BCSans-BoldItalic.woff') format('woff');
 }
 
 /* Styles for all pages */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+.container {
+  width: 100%;
+  padding-left: 15px;
+  padding-right: 15px;
+  margin-left: auto;
+  margin-right: auto;
+}
+@media (min-width: 576px) {
+  .container { max-width: 540px; }
+}
+@media (min-width: 768px) {
+  .container { max-width: 720px; }
+}
+@media (min-width: 992px) {
+  .container { max-width: 960px; }
+}
+@media (min-width: 1200px) {
+  .container { max-width: 1140px; }
+}
+.text-center {
+  text-align: center;
+}
 body {
     margin: 0;
     padding: 0;
-    font-family: -apple-system, BlinkMacSystemFont, ‘BCSans’, ‘Noto Sans’, Verdana, Arial, sans-serif;
+    font-family: "BCSans", "Noto Sans", Verdana, Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     font-size: 1em;
-    line-height: 1.25;
+    line-height: 1.6;
     color: $body-text;
 }
+h1, h2, h3, h4, h5, h6 {
+    margin-top: 0;
+    margin-bottom: .5rem;
+    font-weight: 500;
+    line-height: 1.2;
+}
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.75rem; }
+h4 { font-size: 1.5rem; }
+h5 { font-size: 1.25rem; }
+h6 { font-size: 1rem; }
 p {
+    margin-top: 0;
     font-size: 1em;
     line-height: 1.6;
     margin-bottom: 1em;
@@ -63,10 +87,27 @@ a .btn-primary i {
     text-decoration: none;
 }
 .content {
-    /* margin-top: 6.56em; this is the height when navigation bar is included*/
-    margin-top: 6.56em;
-    margin-bottom: 6em;
+    margin-bottom: 3rem;
     z-index: 99;
+}
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: .5rem;
+    z-index: 1000;
+    padding: .5rem 1rem;
+    background: #fff;
+    color: #003366;
+}
+.skip-link:focus {
+    left: .5rem;
+}
+:focus-visible {
+    outline: 3px solid #fcba19;
+    outline-offset: 3px;
+}
+.team-content :focus-visible, .skip-link:focus-visible {
+    outline-color: #003366;
 }
 .title-text {
   color: $blue-text;

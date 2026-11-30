@@ -41,6 +41,9 @@ GEM
     faraday-net_http (3.1.1)
       net-http
     ffi (1.17.0)
+    ffi (1.17.0-x64-mingw-ucrt)
+    ffi (1.17.0-x86_64-darwin)
+    ffi (1.17.0-x86_64-linux-gnu)
     forwardable-extended (2.6.0)
     gemoji (4.1.0)
     github-pages (232)
@@ -232,6 +235,8 @@ GEM
     nokogiri (1.18.9)
       mini_portile2 (~> 2.8.2)
       racc (~> 1.4)
+    nokogiri (1.18.9-x64-mingw-ucrt)
+      racc (~> 1.4)
     nokogiri (1.18.9-x86_64-darwin)
       racc (~> 1.4)
     nokogiri (1.18.9-x86_64-linux-gnu)
@@ -266,11 +271,8 @@ GEM
       ethon (>= 0.9.0)
     tzinfo (2.0.6)
       concurrent-ruby (~> 1.0)
-    tzinfo-data (1.2026.1)
-      tzinfo (>= 1.0.0)
     unicode-display_width (1.8.0)
     uri (0.13.3)
-    wdm (0.2.0)
     webrick (1.8.2)
 
 PLATFORMS
@@ -281,9 +283,6 @@ PLATFORMS
 
 DEPENDENCIES
   github-pages
-  tzinfo (~> 2.0)
-  tzinfo-data
-  wdm (~> 0.2.0)
 
 BUNDLED WITH
    2.3.14

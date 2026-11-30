@@ -1,24 +1,22 @@
 {% assign current = page.url | downcase | split: '/' %}
 {% assign commonServices = site.applications | sort: 'order' %}
 
-<nav class="navigation-main" id="navbar">
+<nav class="navigation-main" id="navbar" aria-label="Main navigation">
   <div class="container">
     <ul>
-      <li class="{% if page.url == '/' %}active{% endif %}"><a href='{{ site.baseurl }}/'>Home</a></li>
-      <li class="{% if page.url == '/strategy.html' %}active{% endif %}"><a href='{{ site.baseurl }}/strategy.html'>Strategy</a></li>
-      
-      <li class="nav-item dropdown {% if page.url contains '/services/' %}active{% endif %}">
-        <a class="nav-link dropdown-toggle" href="#" id="compDropdown" role="button" data-toggle="dropdown"
-          aria-haspopup="true" aria-expanded="false">Products</a>
-        <div class="dropdown-menu" aria-labelledby="compDropdown">
-          {% for card in commonServices %}
-            <a class="dropdown-item" href="{{ site.baseurl }}{{ card.url }}.html">{{ card.title }}</a>
-          {% endfor %}
-        </div>
+      <li class="{% if page.url == '/' %}active{% endif %}"><a href='{{ site.baseurl }}/'{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a></li>
+      <li class="{% if page.url contains '/applications/' or page.url == '/products.html' %}active{% endif %}">
+        <details>
+          <summary>Products</summary>
+          <div class="dropdown-menu">
+            <a href="{{ site.baseurl }}/products.html"{% if page.url == '/products.html' %} aria-current="page"{% endif %}>All products</a>
+            {% for card in commonServices %}
+              <a href="{{ site.baseurl }}{{ card.url }}.html"{% if page.url == card.url %} aria-current="page"{% endif %}>{{ card.title }}</a>
+            {% endfor %}
+          </div>
+        </details>
       </li>
-      
-     <!--li><a href='https://github.com/bcgov/nr-forest-client-api/wiki' target="_blank">Wiki</a></li>-->
-      <li class="{% if page.url == '/engage.html' %}active{% endif %}"><a href='{{ site.baseurl }}/engage.html'>Engage with Us</a></li>
+      <li class="{% if page.url == '/engage.html' %}active{% endif %}"><a href='{{ site.baseurl }}/engage.html'{% if page.url == '/engage.html' %} aria-current="page"{% endif %}>Contact us</a></li>
     </ul>
   </div>
 </nav>

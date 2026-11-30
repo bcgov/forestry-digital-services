@@ -2,23 +2,30 @@
 
 /* The header/description section of the pages */
 .page-header {
-  margin-top: 1em;
-  h2 {
-    margin-bottom: 1em;
+  h1 {
+    margin-bottom: 1rem;
+    padding: 1.5rem 1rem;
     font-size: 2rem;
-    line-height: 3;
+    line-height: 1.3;
     font-weight: bold;
     color: $blue-text;
-    background-image: url("../../assets/images/pexels-yaroslav-shuraev2.png");
+    background-color: #fff;
+    background-image: linear-gradient(rgba(255, 255, 255, .75), rgba(255, 255, 255, .75)), url("../../assets/images/pexels-yaroslav-shuraev2.png");
+    background-size: cover;
+    background-position: center;
   }
 }
 
-/* page header with inline mascot image */
-h2 .mascot{
-  height: 5rem;
-  @media (max-width: 768px) {
-    height: 3rem;
-  }
+.page-icon {
+  max-height: 3rem;
+  max-width: 3rem;
+  vertical-align: middle;
+  margin-right: .5rem;
+}
+
+.page-description-content {
+  max-width: 78ch;
+  margin-bottom: 1.5rem;
 }
 
 
@@ -58,15 +65,25 @@ h2 .mascot{
 
 /* Style specific to the team */
 .team-content {
+  max-width: 78ch;
+  overflow-wrap: break-word;
 
   strong {
     color: $blue-text;
   }
 
-  ul {
-    padding: 1em;
-
+  li { margin-bottom: .35rem; }
+  img { max-width: 100%; height: auto; }
+  table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    margin-bottom: 1rem;
   }
-
-  
+  th, td {
+    padding: .5rem;
+    border: 1px solid $card-border;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
 }

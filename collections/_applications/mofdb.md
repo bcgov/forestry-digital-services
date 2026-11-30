@@ -3,119 +3,105 @@ layout: home
 name: MOFDB
 title: MOF Database Repository (MOFDB)
 order: 10
-description:
+description: One controlled, auditable path for every Ministry of Forests database change
 ---
 
-# MOF Database Repository / MOF-DB (nr-mof-db)
+Also known as MOF-DB (`nr-mof-db`).
 
-> **Repository status:** Private — hosted under the `bcgov-c` GitHub organization.
-> See [Requesting Access](#requesting-access) below to get involved.
-
----
-
-## What is it?
-
-The Ministry of Forests Database repository (`nr-mof-db`) is the **single source of truth** for all Oracle DDL (Data Definition Language) changes destined for the MOF application databases:
-  * `DBQ01` (Test)
-  * `DBP01` (Production).
-
-Before this project existed, database change scripts were scattered across dozens of individual SVN repositories in varying states of currency and accuracy. There was no reliable way to know what was actually deployed, no early warning when two teams were about to step on each other's work, and no automated safety net before a DBA had to manually review a deployment package.
-
-The MOFDB repository changes that.
+> **Repository status:** Private, hosted in the `bcgov-c` GitHub organization.
+> See [Requesting access](#requesting-access) below to get involved.
 
 ---
 
-## Who does it serve?
+## What it does
 
-The repository is designed around three personas:
+The Ministry of Forests Database repository (`nr-mof-db`) is the **single source of truth** for all Oracle database structure (DDL) changes to the Ministry of Forests application databases, in both test and production.
+
+Before this repository existed, database change scripts were spread across dozens of separate SVN repositories, in varying states of accuracy. There was no reliable way to know what was actually deployed, no early warning when two teams were about to change the same objects, and no automated check before a database administrator (DBA) reviewed a deployment package by hand.
+
+MOFDB fixes that. Every change follows the same governed path, with automated checks and a full audit trail.
+
+---
+
+## Who it's for
 
 | Role | What they do here |
 | :--- | :--- |
-| **Developer / Contractor** | Authors DDL change scripts, opens a Pull Request, and monitors CI feedback |
-| **Database Administrator (DBA)** | Downloads a pre-packaged deployment artifact from the PR, deploys to TEST then PROD, and applies GitHub labels to record progress |
-| **Proponent / Product Owner** | Tracks the status of a requested change through the GitHub PR audit trail |
+| **Developer (staff or contractor)** | Writes database change scripts, opens a pull request and responds to automated feedback |
+| **Database administrator (DBA)** | Downloads a ready-made deployment package from the pull request, deploys to test and then production, and records progress with GitHub labels |
+| **Product owner** | Tracks the status of a requested change through the pull request's audit trail |
 
 ---
 
-## How the delivery process works
+## How a change is delivered
 
-A database change travels through the following stages entirely within GitHub — no email attachments, no shared drives, no ambiguity about what is deployed where.
+Every database change moves through these steps in GitHub. There are no email attachments or shared drives, and no doubt about what is deployed where.
 
-<pre class="mermaid">
-graph TD
-    A[Developer writes DDL + rollback script] --> B[Push branch & open Pull Request]
-    B --> C[RFC/RFD created and scheduled]
-    C --> D[CI validates SQL rules and structure]
-    D -->|pass| E[Automation packages a ZIP artifact + deployment readme]
-    E --> F[DBA downloads artifact, deploys to TEST]
-    F --> G[DBA applies 1-DEPLOYED label]
-    G --> H[Dev/QA validates in TEST, applies 2-VALIDATED label]
-    H --> I[DBA deploys to PROD, applies 3-COMPLETE label]
-    I --> J[PR is merged — migration files are automatically renamed]
-</pre>
+1. The developer writes a change script and a rollback script, pushes a branch and opens a pull request.
+2. A change request is raised and scheduled.
+3. Automated checks validate the SQL rules and structure.
+4. If the checks pass, automation packages the change and an ordered deployment guide.
+5. The DBA deploys the package to test.
+6. The DBA applies the `1-DEPLOYED` label.
+7. The developer or tester confirms the change in test and applies the `2-VALIDATED` label.
+8. The DBA deploys to production and applies the `3-COMPLETE` label.
+9. The pull request is merged, and migration files are renamed automatically.
 
-### What the automation does for you
+### What the automation does
 
-- **SQL validation on every push** — A suite of rules (enforced by a custom Node.js validator) checks schema qualification, file naming conventions, folder placement, and structural separation of concerns (tables, constraints, foreign keys, views, grants all live in their own directories).
-- **Artifact generation** — When SQL under `scripts/` changes, the pipeline automatically packages a ZIP containing the relevant migration files and an auto-generated, ordered deployment `README` for the DBA. The ZIP is attached directly to the PR as a comment.
-- **Label-driven deployment gates** — Three GitHub labels (`1-DEPLOYED`, `2-VALIDATED`, `3-COMPLETE`) must all be present before a PR can be merged. This creates an immutable, timestamped audit record of who approved each stage and when.
-- **Stale sign-off protection** — If new SQL is pushed to an open PR, the labels are automatically cleared so a previous DBA sign-off cannot accidentally carry forward to revised scripts.
-- **Local testing** — Developers can spin up a local Oracle database via Docker and run all migrations against it before opening a PR, catching errors before they ever reach the DBA.
+- **SQL checks on every push:** a custom Node.js validator checks schema naming, file naming, folder placement and separation of object types (tables, constraints, foreign keys, views and grants each have their own folder).
+- **Deployment packages:** when SQL under `scripts/` changes, the pipeline packages the migration files with an ordered deployment guide for the DBA and attaches it to the pull request.
+- **Label-based approval gates:** all three labels (`1-DEPLOYED`, `2-VALIDATED`, `3-COMPLETE`) must be present before a pull request can be merged. This creates a timestamped record of who approved each stage and when.
+- **Stale approval protection:** if new SQL is pushed to an open pull request, the labels are cleared automatically, so an earlier DBA approval cannot carry over to revised scripts.
+- **Local testing:** developers can run a local Oracle database in Docker and apply every migration before opening a pull request, catching errors before they reach the DBA.
 
 ---
 
-## Why it makes things better
+## Why it matters
 
-### Before nr-mof-db
+- **Reducing risk:** conflicts are caught before deployment, not during it, and every change can be rolled back
+- **Efficiency:** DBAs receive a complete, ordered package instead of assembling one by hand
+- **Accountability:** every change has a full, timestamped audit trail
+- **Value for money:** less rework and fewer failed deployments across all Ministry of Forests applications
 
-- DDL lived in many SVN repos, each in an unknown state of accuracy.
-- Conflicts between teams were discovered at deployment time — by the DBA, under pressure.
-- No developer could be confident their change wouldn't break another application's objects.
-- Deployment packages were assembled manually and handed over informally.
-- There was no version history of how the schema evolved over time.
-
-### After nr-mof-db
-
-| Problem | Solution |
+| Before | After |
 | :--- | :--- |
-| Scattered, stale DDL | One repository, one source of truth for all MOF schema objects |
-| Late conflict detection | Developers see each other's pending changes on open PRs before deployment |
-| Unreliable dev environments | Any developer can build a complete local Oracle database with all objects in one command |
-| Manual, error-prone delivery | Auto-generated, ordered deployment ZIP attached to every PR |
-| No deployment audit trail | GitHub PR labels, timestamps, and commit history provide a full record |
-| Inconsistent formatting | Automated validators enforce consistent structure on every PR |
+| Scattered, out-of-date change scripts | One repository and one source of truth for all Ministry of Forests database objects |
+| Conflicts found late, at deployment | Developers see each other's pending changes in open pull requests |
+| Unreliable development environments | Any developer can build a complete local database with one command |
+| Manual, error-prone delivery | An ordered deployment package attached to every pull request |
+| No deployment audit trail | Labels, timestamps and commit history give a full record |
+| No version history of the database structure | Every change is versioned and kept |
 
 ---
 
-## Technology stack
+## Technology
 
 | Component | Role |
 | :--- | :--- |
-| **GitHub** (bcgov-c org) | Source of truth, CI/CD, PR workflow, audit trail |
-| **GitHub Actions** | SQL validation, artifact packaging, label gate enforcement |
-| **Alembic** (customized) | Executes Flyway-compatible migrations locally and in Docker |
-| **Docker + Oracle** | Local development database for pre-PR testing |
-| **Node.js validators** | Custom rule engine — no external dependencies |
+| **GitHub** (`bcgov-c` organization) | Source of truth, pipelines, pull request workflow and audit trail |
+| **GitHub Actions** | SQL checks, packaging and approval gates |
+| **Alembic** (customized) | Runs Flyway-compatible migrations locally and in Docker |
+| **Docker and Oracle** | Local database for testing before a pull request |
+| **Node.js validators** | Custom rule engine with no external dependencies |
 
-SQL files follow **Flyway versioning conventions** (`V{major}.{minor}__description.sql`) so the migration order is unambiguous and immutable once merged.
-
----
-
-## Requesting Access
-
-The repository is private and hosted in the `bcgov-c` GitHub organization, which requires authorization from the Forestry Digital Services team.
-
-To request access:
-
-1. **Reach out via Microsoft Teams** — Contact the Forestry Digital Services team through the relevant Teams channel for your project. A team member will verify your role and initiate the access request.
-2. **Confirm your GitHub account** — You will need an existing GitHub account. Ensure it is linked to or discoverable by your IDIR/business identity if required by your organization's policy.
-3. **Access is granted at the repository level** — Contractors and external developers are typically granted `Write` access scoped to the repository only. DBA reviewers are typically granted `Read` access.
-
-> Access requests from contractors should be initiated by the internal proponent / product owner sponsoring the work.
+SQL files follow **Flyway versioning conventions** (`V{major}.{minor}__description.sql`), so migration order is clear and cannot change once merged.
 
 ---
 
-## Related resources
+## Requesting access
 
-- [Forestry Digital Services — GitHub Organization](https://github.com/bcgov/forestry-digital-services/)
-- [BC Government GitHub organization guidance](https://developer.gov.bc.ca/docs/default/component/bc-developer-guide/use-github-in-bcgov/bc-government-organizations-in-github/)
+The repository is private and hosted in the `bcgov-c` GitHub organization. Access is approved by Forestry Digital Services.
+
+1. **Contact FDS through Microsoft Teams:** use the Teams channel for your project. A team member will confirm your role and start the request.
+2. **Confirm your GitHub account:** you need an existing GitHub account, linked to your IDIR or business identity if your organization's policy requires it.
+3. **Access is granted to this repository only:** contractors and external developers usually receive write access; DBA reviewers usually receive read access.
+
+> Requests for contractors must come from the ministry product owner sponsoring the work.
+
+---
+
+## More information
+
+- [Forestry Digital Services on GitHub](https://github.com/bcgov/forestry-digital-services/)
+- [Using GitHub in the B.C. government](https://developer.gov.bc.ca/docs/default/component/bc-developer-guide/use-github-in-bcgov/bc-government-organizations-in-github/)

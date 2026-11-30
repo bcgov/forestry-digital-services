@@ -2,8 +2,8 @@ footer {
     background-color: #036;
     border-top: 0.125em solid #fcba19;
     color: #fff;
-    font-family: ‘BCSans’, ‘Noto Sans’, Verdana, Arial, sans-serif;
-    position: fixed;
+    font-family: inherit;
+    position: static;
     left: 0;
     bottom: 0;
     width: 100%;
@@ -13,9 +13,10 @@ footer {
         justify-content: center;
         flex-direction: column;
         text-align: center;
-        height: 2.875em;
+        min-height: 2.875em;
         padding: 0.625em 0 0.625em 0;
     }
+
     ul {
         display: flex;
         flex-direction: row;
@@ -24,10 +25,10 @@ footer {
         color: #fff;
         list-style: none;
         align-items: center;
-        height: 100%;
+        padding-left: 0;
         li {
             a {
-                font-size: 0.813em;
+                font-size: 1em;
                 font-weight: normal;
                 color: #fff;
                 border-right: 0.063em solid #4b5e7e;
@@ -35,6 +36,7 @@ footer {
                 padding-right: 0.313em;
             }
         }
+
     }
     a {
         &:hover {
@@ -42,4 +44,38 @@ footer {
             text-decoration: underline;
         }
     }
+}
+
+@media (max-width: 575px) {
+    header, footer {
+        position: static;
+        height: auto;
+    }
+    header {
+        padding: .5rem 1rem;
+        .site-name { font-size: 1.15rem; }
+        .logo-banner { width: 8rem; }
+    }
+    .navigation-main {
+        position: relative;
+        top: auto;
+    }
+    .navigation-main .container ul {
+        flex-wrap: wrap;
+        padding-left: 0;
+        margin-left: 0;
+        details { position: static; }
+        .dropdown-menu {
+            top: 100%;
+            left: 15px;
+            right: 15px;
+            width: auto;
+            min-width: 0;
+            max-width: none;
+            margin: 0;
+        }
+    }
+    .content { margin-top: 0; margin-bottom: 2rem; }
+    .page-header h1 { padding: 1rem; }
+    footer .container { height: auto; }
 }

@@ -2,14 +2,13 @@
 layout: default
 ---
 <div class="page-header">
-  <h2 class="text-center">
-    
-    {{ page.title }}
-  </h2>
+  <h1 class="text-center">{{ page.title }}</h1>
+  {% if page.description %}
   <div class="page-description">
     <div class="container page-description-content">
       {{ page.description }}
     </div>
+    {% endif %}
   </div>
 </div>
 

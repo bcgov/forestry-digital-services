@@ -1,17 +1,19 @@
 ---
 layout: page
 name: ENGAGE
-title: The Forestry Digital Services Program Team
+title: Contact us
 description:
 ---
-## Engage with Us  
+We welcome your feedback about Forestry Digital Services.
 
-We'd love to hear from you. Please share your feedback with us:   
+## General enquiries
 
-![Email Us](assets/images/email.svg) Email: [FDSModernizationProgram@gov.bc.ca](mailto:fdsmodernizationprogram@gov.bc.ca)
+[FDSModernizationProgram@gov.bc.ca](mailto:fdsmodernizationprogram@gov.bc.ca)
 
-![Email Us](assets/images/email.svg) Email: [Chantelle.Abanilla@gov.bc.ca](mailto:chantelle.abanilla@gov.bc.ca)  
-Program Director of the Forestry Digital Services
+## Program director
 
-![Email Us](assets/images/email.svg) Email: [Michelle.Douville@gov.bc.ca](mailto:michelle.douville@gov.bc.ca)  
-Technical Director of the Forestry Digital Services
+[Chantelle.Abanilla@gov.bc.ca](mailto:chantelle.abanilla@gov.bc.ca)
+
+## Technical director
+
+[Michelle.Douville@gov.bc.ca](mailto:michelle.douville@gov.bc.ca)

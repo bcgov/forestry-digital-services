@@ -3,14 +3,31 @@ layout: home
 name: FDS design system
 title: FDS Design System
 order: 2
-description:
+description: Shared design standards and reusable components for every FDS application
 ---
-FDS has developed a design system to ensure its modernized applications have a common look and feel, meet government’s branding requirements, and are accessible to all users.
 
-A design system is a collection of guidelines, standards, and reusable components. It serves to ensure a website or application (or a collection of related websites or applications, like FDS) is cohesive and easy to use.
+The FDS design system is a shared set of guidelines, standards and reusable components. It gives every application FDS builds or modernizes the same look and feel, meets government branding requirements and makes each service accessible to all users.
 
-The design system is being used on all the applications FDS is modernizing.
+Teams build with the design system instead of designing each screen from scratch. That makes new services faster and less costly to deliver, and means users who know one forestry application can find their way around the next.
 
-FDS’s system meets the [Web Content Accessibility Guidelines (WCAG) double A standard](https://www.w3.org/WAI/WCAG2AA-Conformance). This is the international standard for accessible websites and application interfaces.
 
-For more information about the system, see our [Forestry Digital Services - Service Design video](https://www.youtube.com/watch?v=pWMhSRMOcz0).
+## What it includes
+
+- Guidelines for layout, content and interaction
+- Reusable interface components
+- Government branding standards
+- Accessibility built in: the system meets the [Web Content Accessibility Guidelines (WCAG) Level AA](https://www.w3.org/WAI/WCAG2AA-Conformance), the international standard for accessible websites and applications.
+
+## Who uses it
+
+Every FDS product team, on all the applications FDS is modernizing.
+
+## Why it matters
+
+- **Value for money:** components are built once and reused across applications
+- **Efficiency:** teams deliver new screens faster, and users learn new applications quickly
+- **Service for everyone:** accessibility is built in, not added later
+
+## More information
+
+- [Forestry Digital Services – Service Design video](https://www.youtube.com/watch?v=pWMhSRMOcz0)

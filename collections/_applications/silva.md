@@ -1,31 +1,42 @@
 ---
 layout: home
-name: Silva
-title: Silva 
-order: 9
-description:
+name: SILVA
+title: Silva
+description: Silviculture and reforestation tracking that replaces RESULTS
+order: 17 # confirm order
 ---
 
-Team Verso (formerly Team Silva) is transforming the Reporting Silviculture Updates and Land Status Tracking System (RESULTS). The new application is called 'Silva' which is the Latin word for forest, the root of silviculture.
+FDS is replacing the Reporting Silviculture Updates and Land Status Tracking System (RESULTS) with a new application called Silva, the Latin word for forest.
 
-In B.C., timber harvesting rights on Crown land come with the obligation to reforest, supporting sustainable forest management. Silva helps meet these obligations by tracking silviculture activities, land investments, and forest conditions. Its data also informs land use decisions and key initiatives.
+In B.C., the right to harvest timber on Crown land comes with the obligation to reforest. Silva tracks how those obligations are met. It records silviculture activities, land base investments and forest conditions, including planting, stocking standards, natural disturbances and wildfire risk mitigation. Its data also informs land use decisions.
 
-RESULTS is being transformed because it:
+## Why RESULTS is being replaced
 
-- Is incompatible with modern browsers
-- Has high maintenance costs
-- Relies on manual workarounds
-- Employs a difficult user interface
-- Generates confusing error messages
-- Makes user authorizations cumbersome
+RESULTS has high maintenance costs, does not work with modern browsers, relies on manual workarounds and has a difficult interface and access process.
 
-To date, the team has rewritten the codebase, which reduced system dependencies and prepared the application for future enhancements.
+## Status
 
-It has also launched [read-only access to Silva](https://www2.gov.bc.ca/gov/content?id=12603F97D7324AE68134D7B372937016). Users can now view forest openings, activities, milestones, attachments and use a dashboard with a map viewer. Tester feedback is helping the team’s designers and developers refine and improve the interface.
+- Rewrote the codebase, reducing system dependencies
+- Launched read-only access to Silva: users can view forest openings, activities, milestones and attachments, and use a dashboard with a map viewer
+- Moved Silva to the Province's common login service
+- Retiring legacy RESULTS components as Silva takes over, starting with the RESULTS Exam module in December 2026
 
-By the end of 2025, the team expects Silva will allow users to create and manage forest openings. This will streamline workflows, simplify record editing, and improve spatial data integration.
+During the phased rollout, users switch between Silva and RESULTS. RESULTS will be retired once Silva is fully operational.
+
+## Why it matters
+
+- **Value for money:** retires a costly legacy system
+- **Efficiency:** fewer manual workarounds for licensees and staff
+- **Reliable data:** accurate reforestation and wildfire risk mitigation records that support land use decisions and public reporting
+
+## Technology
+
+- React and TypeScript front end, Carbon Design System
+- Java 17 and Spring Boot REST API
+- Access through Forest Access Management (FAM)
 
 ## More information
-- website: [www.gov.bc.ca/silva](https://www2.gov.bc.ca/gov/content?id=12603F97D7324AE68134D7B372937016)
-- docs: [https://www2.gov.bc.ca/gov/content/industry/forestry/managing-our-forest-resources/silviculture/silviculture-reporting-results](https://www2.gov.bc.ca/gov/content/industry/forestry/managing-our-forest-resources/silviculture/silviculture-reporting-results)
-- docs: [https://github.com/bcgov/nr-silva/wiki](https://github.com/bcgov/nr-silva/wiki)
+
+- [Silva website](https://www.gov.bc.ca/silva)
+- [Silviculture reporting](https://www2.gov.bc.ca/gov/content/industry/forestry/managing-our-forest-resources/silviculture/silviculture-reporting-results)
+- [Silva GitHub wiki](https://github.com/bcgov/nr-silva/wiki)

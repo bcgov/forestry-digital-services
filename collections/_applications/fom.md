@@ -2,20 +2,40 @@
 layout: home
 name: FOM
 title: Forest Operations Map (FOM)
-order: 4
-description:
+order: 4 # confirm order
+description: Public review and comment on planned cutblocks and roads
 ---
 
-Team Heartwood created the Forest Operations Map (FOM). FOM enables Forest Stewardship Plan (FSP) holders to show planned cutblocks and road developments. The goal is to improve public engagement on forest practices by opening them to public review and comment. 
+The Forest Operations Map (FOM) lets the public find, view and comment on planned forestry operations, such as proposed cutblocks and roads. Forest Stewardship Plan (FSP) holders use it to meet the public review and comment requirements of the Forest and Range Practices Act.
 
-FOM is now operational, and the team continues to support and enhance it. 
-Visit [the FOM website](https://fom.nrs.gov.bc.ca/public/projects#splash) to find, learn about, and comment on FOMs. 
+FDS built FOM and continues to support and improve it.
 
-Watch [How to use BC’s new Forest Operations Map (FOM) webtool for public commenting](https://www.youtube.com/watch?v=FmwlnJsd5P8) to learn how to use the map for commenting. 
+## Who it's for
 
-## More information 
-- Technology Stack: Angular, Node.js, PostgresSQL with PostGIS running in OCP v4
-This is a mono-repo that includes the API backend and the two Angular front-ends.
-- hosted: [https://fom.nrs.gov.bc.ca/public/](https://fom.nrs.gov.bc.ca/public/)
-- github: [https://github.com/bcgov/nr-fom](https://github.com/bcgov/nr-fom)
-- docs:   [https://github.com/bcgov/nr-fom/blob/main/README.md](https://github.com/bcgov/nr-fom/blob/main/README.md)
+The public and Forest Stewardship Plan holders.
+
+## Status
+
+In production.
+
+## Why it matters
+
+- **Transparency:** British Columbians can see planned forest operations near them and have their say
+- **Efficiency:** licensees publish their maps and collect comments in one place instead of running their own process
+- **Clear records:** comments and responses are captured the same way every time
+
+## How to use it
+
+Visit the [Forest Operations Map](https://fom.nrs.gov.bc.ca/public/) to view and comment on planned operations. Watch the [video guide to public commenting](https://www.youtube.com/watch?v=FmwlnJsd5P8) to learn how.
+
+## Technology
+
+- Angular front ends (public and licensee) and a Node.js API
+- PostgreSQL with PostGIS for spatial data
+- Hosted on the Province's private cloud platform (OpenShift)
+- One repository holds the API and both front ends
+
+## More information
+
+- [Forest Operations Map repository](https://github.com/bcgov/nr-fom)
+- [Technical documentation](https://github.com/bcgov/nr-fom/blob/main/README.md)

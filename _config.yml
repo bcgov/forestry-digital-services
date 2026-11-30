@@ -35,6 +35,13 @@ collections:
   pages:
     output: true
     permalink: /:name
+
+defaults:
+  - scope:
+      path: ""
+      type: applications
+    values:
+      layout: home
   
 
 # Exclude from processing.

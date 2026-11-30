@@ -1,34 +1,51 @@
 ---
 layout: home
 name: SPAR
-title: Seed Planning and Registry (SPAR) and Cone and Seed Program (CONSEP) 
-order: 8
-description:
+title: Seed Planning and Registry (SPAR) and Cone and Seed Program (CONSEP)
+description: Tree seed registry and seed centre systems supporting reforestation
+order: 18 # confirm order
 ---
-SPAR is the [Ministry of Forests’](https://www2.gov.bc.ca/gov/content?id=A90244BA9C1B4BC6A63304C413DB75EA) online tree seed registry. It tracks seedlots, orchards, and parent trees, and supports ordering seeds, seedlings, and cones, as well as requesting seed processing, testing, and transfers.
 
-CONSEP is used by the [Tree Seed Centre’s](https://www2.gov.bc.ca/gov/content?id=B33FA5CCACF949158DA2DA602A6D9C5F) to manage seed freezer inventory, seed prep recipes, and hardware integration (e.g., scales, printers). It’s essential to B.C.’s tree breeding program.
+SPAR is the Ministry of Forests' online tree seed registry. It tracks seedlots, orchards and parent trees, and supports ordering seeds, seedlings and cones, as well as requesting seed processing, testing and transfers.
 
-SPAR 2.0, released in August 2024, focused on A-Class seedlots from seed orchards. Key improvements include:
+The Tree Seed Centre uses CONSEP to manage seed freezer inventory, seed preparation recipes and connected hardware such as scales and printers. Both systems are essential to B.C.'s tree breeding and reforestation programs.
 
-- Modernized registration screens  
-- Intuitive interface and helpful system feedback  
-- Data upload and smart save features  
-- Upgraded database for better performance  
+## SPAR 2.0
 
-These updates will save time, improve data quality, and support seedlot management.
+SPAR 2.0, released in August 2024, focused on A-class seedlots from seed orchards. Improvements include:
 
-Team Evergreen has now turned its attention to transforming CONSEP in three development phases:
+- Modernized registration screens
+- A simpler interface with helpful system feedback
+- Data upload and smart save features
+- An upgraded database for better performance
 
-1. Seed testing and quality assurance 
-2. Inventory management 
-3. Cone and seed processing 
+These changes save time, improve data quality and support seedlot management.
 
-The team is currently developing the seed testing component. Detailed designs for inventory management are complete and ready for development. The next design focus will be cone and seed processing. 
+## CONSEP
 
-More information about SPAR and CONSEP transformation will be available here as it becomes available.
+FDS is modernizing CONSEP in three phases:
+
+1. Seed testing and quality assurance
+2. Inventory management
+3. Cone and seed processing
+
+**Status:** Update: seed testing progress, e.g. germination test history now available; inventory management designs complete.
+
+FDS is also replacing SPAR's reporting engine with modern, open-source components.
+
+## Why it matters
+
+- **Protecting B.C.'s forests:** reliable seed records support healthy, productive forests after harvest and wildfire
+- **Value for money:** modern, supported technology costs less to maintain
+- **Efficiency:** faster, more accurate seed ordering for nurseries and licensees
+
+## Technology
+
+- React and TypeScript front end
+- Java 17 and Spring Boot APIs (PostgreSQL and Oracle)
 
 ## More information
-- ['Sowing seeds of change: Transforming SPAR'](https://digital.gov.bc.ca/2024/09/20/spar/) on [digital.gov.bc.ca](https://digital.gov.bc.ca/)
-- docs:  [https://www2.gov.bc.ca/gov/content/industry/forestry/managing-our-forest-resources/tree-seed/seed-planning-use/spar](https://www2.gov.bc.ca/gov/content/industry/forestry/managing-our-forest-resources/tree-seed/seed-planning-use/spar)
-- github: [https://github.com/bcgov/nr-spar](https://github.com/bcgov/nr-spar)
+
+- [Sowing seeds of change: Transforming SPAR](https://digital.gov.bc.ca/2024/09/20/spar/)
+- [SPAR documentation](https://www2.gov.bc.ca/gov/content/industry/forestry/managing-our-forest-resources/tree-seed/seed-planning-use/spar)
+- [SPAR repository](https://github.com/bcgov/nr-spar)
